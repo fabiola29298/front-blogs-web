@@ -13,7 +13,7 @@ import {
 import blogs from "@/src/data/blogs.data";
 import { FooterBlogsCard } from "./FooterBlogsCard";
 
-import { Heart, MessageCircle, CircleUser } from 'lucide-react';
+import { CircleUser } from 'lucide-react';
 
 export const BlogsGrid = () => {
   return (

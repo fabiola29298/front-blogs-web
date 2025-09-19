@@ -17,3 +17,4 @@ export * from './home/categories-explore/CategoriesExplore';
 // search section
 
 export * from './search/blogs-grid/BlogsGrid'
+export * from './search/blogs-grid/SearchInput'
