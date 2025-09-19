@@ -1,4 +1,4 @@
- 
+import { BlogsGrid } from "@/src/components"
 
 export default function SearchPage() {
   return (
@@ -8,6 +8,10 @@ export default function SearchPage() {
       {/* TODO: Buscados de blogs */}
       {/* TODO:  Listado de categorias */}
       {/* TODO: Grid de blogs */}
+      <div className="wrapper lg:w-3/4 lg:mx-auto ">
+
+        <BlogsGrid/>
+      </div>
     </div>
   )
 }

@@ -12,3 +12,8 @@ export * from './ui/not-found/PageNotFound';
 export * from './home/hero/Hero'; 
 export * from './home/last-blog/LastBlog'; 
 export * from './home/categories-explore/CategoriesExplore'; 
+
+
+// search section
+
+export * from './search/blogs-grid/BlogsGrid'

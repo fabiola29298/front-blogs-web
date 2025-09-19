@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        'purple-light': 'var(--purple-light)',  // Variable de color light
+        'purple': 'var(--purple)',              // Variable de color normal
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':

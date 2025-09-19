@@ -1,0 +1,57 @@
+import Image from "next/image";
+
+import { Button } from "@/src/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/src/components/ui/card";
+  
+import blogs from "@/src/data/blogs.data";
+import { FooterBlogsCard } from "./FooterBlogsCard";
+
+import { Heart, MessageCircle, CircleUser } from 'lucide-react';
+
+export const BlogsGrid = () => {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6"> 
+      {blogs.map((blog) => (
+        <a key={blog.id}  href={`/blog/${blog.slug}`}>
+          <Card className="h-80 gap-3 border-none shadow-lg rounded-lg overflow-hidden bg-purple hover:shadow-2xl transition-shadow duration-300 pt-0">
+          
+            <div className="relative overflow-hidden bg-gray-300">
+              <Image
+                width={ 800 }
+                height={ 800 }
+                src={blog.images[0] || "https://via.placeholder.com/600x400"}
+                alt={blog.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <CardHeader className="">
+             
+              <CardTitle className="text-sm font-bold text-white">{blog.title}</CardTitle>
+              <CardDescription className="text-xs text-gray-100">{blog.description.slice(0, 50)}...</CardDescription>
+            </CardHeader>
+
+            <CardContent className="">
+             
+              <p className="text-sm text-[#aaa] flex flex-row"><CircleUser size={18} className="mr-2"/>Autor: {blog.author}</p>
+            </CardContent>
+
+            <CardFooter > 
+              <FooterBlogsCard likes={blog.likes} comments={blog.comments}/>
+           
+            </CardFooter>
+          </Card>
+        </a>
+      ))}
+
+     
+    </div>
+  );
+}

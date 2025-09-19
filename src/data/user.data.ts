@@ -1,0 +1,58 @@
+import { User } from '../interfaces/user.interface';
+
+ const users: User[] = [
+  {
+      id: '1',
+      name: 'Carlos',
+      last_name: 'Pérez',
+      nickname: 'carlosp123',
+      email: 'carlosp@example.com',
+      password: 'password123',
+      discord_handle: '@carlosp123',
+      avatar_url: 'https://randomuser.me/api/portraits/men/1.jpg',
+      role: 'User',
+      created_at: new Date('2023-08-01T10:00:00Z'),
+      updated_at: new Date('2023-08-01T10:00:00Z'),
+    },
+    {
+      id: '2',
+      name: 'Ana',
+      last_name: 'García',
+      nickname: 'anag_89',
+      email: 'ana.garcia@example.com',
+      password: 'ana12345',
+      discord_handle: '@anag_89',
+      avatar_url: 'https://randomuser.me/api/portraits/women/2.jpg',
+      role: 'Admin',
+      created_at: new Date('2023-07-15T09:30:00Z'),
+      updated_at: new Date('2023-07-15T09:30:00Z'),
+    },
+    {
+      id: '3',
+      name: 'Luis',
+      last_name: 'Rodríguez',
+      nickname: 'lucho_98',
+      email: 'luis.r@example.com',
+      password: 'lucho2023',
+      discord_handle: '@lucho_98',
+      avatar_url: 'https://randomuser.me/api/portraits/men/3.jpg',
+      role: 'User',
+      created_at: new Date('2023-06-25T11:45:00Z'),
+      updated_at: new Date('2023-06-25T11:45:00Z'),
+    },
+    {
+      id: '4',
+      name: 'María',
+      last_name: 'Fernández',
+      nickname: 'marif1987',
+      email: 'maria.f@example.com',
+      password: 'maria987',
+      discord_handle: '@marif_1987',
+      avatar_url: 'https://randomuser.me/api/portraits/women/4.jpg',
+      role: 'Admin',
+      created_at: new Date('2023-05-30T14:00:00Z'),
+      updated_at: new Date('2023-05-30T14:00:00Z'),
+    },
+ ]
+ 
+export default users;
