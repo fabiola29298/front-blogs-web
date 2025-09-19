@@ -20,7 +20,7 @@ export const ActiveLink = ({ path, text, icon }: Props ) => {
         <Link 
         className={ `${ style.link } ${ (pathName === path )  && style['active-link'] } flex gap-1 items-center` }
         href={ path }>
-            {icon && <span className="mr-2">{icon}</span>} {text}
+            {icon && <span>{icon}</span>} {text}
         </Link>
     
     )

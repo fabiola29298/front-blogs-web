@@ -1,14 +1,12 @@
 
-import { Navbar, Footer, Hero, LastBlog, CategoriesExplore } from "@/src/components"
+import {Hero, LastBlog, CategoriesExplore } from "@/src/components"
 
 
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#1A1330" }}>
-      {/* Navbar */}
-      <Navbar/>
-
+    <div className="min-h-screen" >
+      
       {/* Hero Section */}
       <Hero/>
       
@@ -23,8 +21,6 @@ export default function HomePage() {
         
       </div>
 
-      {/* Footer */}
-      <Footer/>
     </div>
   )
 }

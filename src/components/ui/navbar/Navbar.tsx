@@ -7,8 +7,11 @@ import { ActiveLink } from '../active-link/ActiveLink';
 const iconSize = 12;
 const navItems = [
   {path: '/home', text: 'Inicio',icon: <House size={iconSize} />},
-  {path: '/categories', text: 'Categorias',icon: <Folder size={iconSize} />},
-  {path: '/blogs', text: 'Blogs',icon: <Library size={iconSize} />},
+  {path: '/search', text: 'Search',icon: <Library size={iconSize} />},
+  {path: '/search/blog', text: 'Blog',icon: <Folder size={iconSize} />},
+
+  {path: '/my-profile', text: 'My Profile',icon: <Folder size={iconSize} />},
+  {path: '/my-profile/new-blog', text: 'New Blog',icon: <Folder size={iconSize} />}, 
 ]
 
 export const Navbar = () => {
@@ -26,7 +29,7 @@ export const Navbar = () => {
             </div>
             {/* Menu Center */ }
             <div className="hidden md:block">
-             <div className="ml-10 flex items-baseline space-x-4">
+             <div className="ml-10 flex items-baseline">
               {
                 navItems.map ( navItem => (
                    <ActiveLink key={navItem.path} { ...navItem }  /> 
