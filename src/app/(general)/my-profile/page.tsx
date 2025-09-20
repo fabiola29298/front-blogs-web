@@ -34,9 +34,13 @@ export default async function MyProfilePage() {
             
           </div>
         </div> 
+        
         <div className="max-w-4xl mx-auto px-6 py-4 text-white">
-
-          <div className="container mx-auto py-10 ">
+          <div className="flex items-center mb-1">
+            
+            <p className="text-xl font-bold text-white">Mis blogs</p>
+          </div> 
+          <div className="container mx-auto pb-10 ">
             <DataTable columns={columns} data={data} />
           </div>
         </div>
