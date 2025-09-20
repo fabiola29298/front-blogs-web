@@ -1,38 +1,15 @@
 import { Calendar, User } from "lucide-react" 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/src/components/ui/card"
 import { Badge } from "@/src/components/ui/badge" 
-// Datos de ejemplo para los blogs
-const latestBlogs = [
-  {
-    id: 1,
-    title: "Introducción a React 18: Nuevas características",
-    excerpt: "Descubre las últimas funcionalidades de React 18 y cómo pueden mejorar tus aplicaciones web.",
-    author: "María González",
-    date: "2024-01-15",
-    category: "Desarrollo Web",
-    readTime: "5 min",
-  },
-  {
-    id: 2,
-    title: "Diseño UX/UI: Tendencias 2024",
-    excerpt: "Las tendencias más importantes en diseño de interfaces que marcarán este año.",
-    author: "Carlos Ruiz",
-    date: "2024-01-12",
-    category: "Diseño",
-    readTime: "8 min",
-  },
-  {
-    id: 3,
-    title: "Inteligencia Artificial en el desarrollo",
-    excerpt: "Cómo la IA está transformando la manera en que desarrollamos software.",
-    author: "Ana López",
-    date: "2024-01-10",
-    category: "Tecnología",
-    readTime: "6 min",
-  },
-]
+
+import { getBlogs } from "@/src/data/blogs.data"; 
+import { Blog } from "@/src/interfaces/blog.interface";
+import { formatDate } from "@/src/lib/utils"
 
 export const LastBlog = () => {
+    const blogs: Blog[] = getBlogs(); 
+    const topBlogs = blogs.slice(0, 4);
+
     return (
     <section className="mb-16">
       <div className="flex items-center mb-8">
@@ -41,26 +18,26 @@ export const LastBlog = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {latestBlogs.map((blog) => (
+        {topBlogs.map((blog) => (
           <Card key={blog.id} className="bg-gray-800/50 border-gray-700 hover:bg-gray-800/70 transition-colors">
             <CardHeader>
               <div className="flex items-center justify-between mb-2">
                 <Badge variant="secondary" className="bg-purple-600/20 text-purple-300 border-purple-600/30">
-                  {blog.category}
+                  {blog.categories[0]}
                 </Badge>
-                <span className="text-sm text-gray-400">{blog.readTime}</span>
+                <span className="text-sm text-gray-400">{blog.lecture_time} min</span>
               </div>
               <CardTitle className="text-white hover:text-purple-300 transition-colors cursor-pointer">
                 {blog.title}
               </CardTitle>
-              <CardDescription className="text-gray-300">{blog.excerpt}</CardDescription>
+              <CardDescription className="text-gray-300">{blog.description}</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="flex items-center text-sm text-gray-400">
                 <User className="w-4 h-4 mr-2" />
                 <span className="mr-4">{blog.author}</span>
                 <Calendar className="w-4 h-4 mr-2" />
-                <span>{blog.date}</span>
+                <span>{formatDate(blog.created_at)}</span>
               </div>
             </CardContent>
           </Card>

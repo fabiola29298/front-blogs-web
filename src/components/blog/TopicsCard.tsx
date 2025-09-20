@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader } from "@/src/components/ui/card";
 import { Badge } from "@/src/components/ui/badge";
-import { categories } from "@/src/data/categories.data"; // Asegúrate de importar el array de categorías
+import { categories } from "@/src/data/categories.data"; 
 
 export const TopicsCard = () => {
   const topCategories = categories.slice(0, 6);
@@ -12,7 +12,7 @@ export const TopicsCard = () => {
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-2">
-          {/* Mapeamos sobre el array de categorías y renderizamos un Badge para cada una */}
+          
           {topCategories.map((category) => (
             <Badge
               key={category.id}
