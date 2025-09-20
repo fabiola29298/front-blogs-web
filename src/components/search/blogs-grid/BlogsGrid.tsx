@@ -10,15 +10,18 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
   
-import blogs from "@/src/data/blogs.data";
+import { getBlogs } from "@/src/data/blogs.data";
 import { FooterBlogsCard } from "./FooterBlogsCard";
 
 import { CircleUser } from 'lucide-react';
+ 
 
 export const BlogsGrid = () => {
+  const data =  getBlogs();
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6"> 
-      {blogs.map((blog) => (
+      {data.map((blog) => (
         <a key={blog.id}  href={`/blog/${blog.slug}`}>
           <Card className="h-80 gap-3 border-none shadow-lg rounded-lg overflow-hidden bg-purple hover:shadow-2xl transition-shadow duration-300 pt-0">
           

@@ -138,4 +138,6 @@ const blogs: Blog[] = [
   },
 ];
 
-export default blogs;
+export function getBlogs(): Blog[] {
+  return blogs;
+}

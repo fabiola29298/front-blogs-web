@@ -22,5 +22,5 @@ export * from './search/blogs-grid/SearchInput'
 // my profile section
 
 export * from './my-profile/create-blog-button/CreateBlogButton'
-export * from './my-profile/user-info-card/UserInfoCard'
- 
+export * from './my-profile/user-info-card/UserInfoCard' 
+export * from './my-profile/my-blogs-data-table/MyBlogsDataTable' 

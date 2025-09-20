@@ -1,9 +1,18 @@
 
 import type React from "react"
-import {  CreateBlogButton, UserInfoCard} from "@/src/components"
+import {  CreateBlogButton, MyBlogsDataTable, UserInfoCard} from "@/src/components"
+import { columns } from "@/src/components/my-profile/my-blogs-data-table/columns"
+import type { Blog } from "@/src/interfaces/blog.interface"
+import { getBlogs } from "@/src/data/blogs.data"
+import { DataTable } from "@/src/components/my-profile/my-blogs-data-table/data-table"
+ 
+async function getData(): Promise<Blog[]> {
+  // Fetch data from your API here.
+  return getBlogs();
+}
 
-
-export default function MyProfilePage() {
+export default async function MyProfilePage() {
+  const data = await getData()
 
 
   return (
@@ -23,6 +32,12 @@ export default function MyProfilePage() {
           <UserInfoCard/>
           <CreateBlogButton/>
             
+          </div>
+        </div> 
+        <div className="max-w-4xl mx-auto px-6 py-4 text-white">
+
+          <div className="container mx-auto py-10 ">
+            <DataTable columns={columns} data={data} />
           </div>
         </div>
       </div>
