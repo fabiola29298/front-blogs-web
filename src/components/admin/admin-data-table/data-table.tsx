@@ -1,33 +1,19 @@
-"use client";
+// src/components/data-table/data-table.tsx
+"use client"
+ 
 import { useState } from "react";
-
 import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
+  VisibilityState,
   flexRender,
   getCoreRowModel,
-  getFilteredRowModel,
+  getFilteredRowModel, 
   getPaginationRowModel,
   getSortedRowModel,
-  useReactTable, 
-} from "@tanstack/react-table";
-
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/src/components/ui/table";
-
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/src/components/ui/dropdown-menu";
+  useReactTable,
+} from "@tanstack/react-table"
 
 import {
   Select,
@@ -38,14 +24,23 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/components/ui/select";
-
-import { Button } from "@/src/components/ui/button";
-import { Input } from "@/src/components/ui/input"; 
-
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
-  data: TData[];
-}
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/src/components/ui/table"
+import { Input } from "@/src/components/ui/input"
+import { Button } from "@/src/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/src/components/ui/dropdown-menu"
+import { ChevronDown } from "lucide-react"
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
@@ -56,12 +51,15 @@ export function DataTable<TData, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
-
-  const [sorting, setSorting] = useState<SortingState>([]);
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [columnVisibility, setColumnVisibility] =
+    useState<VisibilityState>({})
+  const [rowSelection, setRowSelection] = useState({})
   const [currentStatus, setCurrentStatus] = useState("all");
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>(
-    []
-  );
+  
+  // Estado para el filtro global
+  const [globalFilter, setGlobalFilter] = useState('')
 
   const table = useReactTable({
     data,
@@ -71,30 +69,28 @@ export function DataTable<TData, TValue>({
     onSortingChange: setSorting,
     getSortedRowModel: getSortedRowModel(),
     onColumnFiltersChange: setColumnFilters,
-    getFilteredRowModel: getFilteredRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),  
+    onColumnVisibilityChange: setColumnVisibility,
+    onRowSelectionChange: setRowSelection, 
     state: {
       sorting,
       columnFilters,
+      columnVisibility,
+      rowSelection,
+      globalFilter,  
     },
+    onGlobalFilterChange: setGlobalFilter, 
   })
 
   return (
     <div>
-      
-       <div className="flex items-center py-4">
-        {/* Filtering */}
+      <div className="flex items-center justify-between py-4">
         <Input
-          placeholder="Filtrar por titulo y categoria ..."
-          value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-          {
-            setCurrentStatus("all");
-            table.getColumn("status")?.setFilterValue(undefined);
-            table.getColumn("title")?.setFilterValue(event.target.value);
-          }}
+          placeholder="Filtrar por título, autor o categoría..."
+          value={globalFilter ?? ""} 
+          onChange={(event) => setGlobalFilter(event.target.value)}
           className="max-w-sm"
         />
-        {/* END Filtering */}
         {/* Filter by status */}
         <Select
           value={currentStatus}
@@ -124,18 +120,17 @@ export function DataTable<TData, TValue>({
         </Select>
         {/* END Filter by status */}
 
-        {/* Adding column visibility */}
+        {/* Resto de tus controles (ej. visibilidad de columnas) */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="ml-auto">
-              Columns
+              Columnas <ChevronDown className="ml-2 h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {table
               .getAllColumns()
               .filter((column) => column.getCanHide())
-              .filter((column) => column.id !== "actions")
               .map((column) => {
                 return (
                   <DropdownMenuCheckboxItem
@@ -148,14 +143,12 @@ export function DataTable<TData, TValue>({
                   >
                     {column.id}
                   </DropdownMenuCheckboxItem>
-                );
+                )
               })}
           </DropdownMenuContent>
         </DropdownMenu>
-        {/* END Adding column visibility */}
       </div>
-      
-      <div className="overflow-hidden rounded-md border">
+      <div className="rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -192,59 +185,31 @@ export function DataTable<TData, TValue>({
             ) : (
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-24 text-center">
-                  No results.
+                  No se encontraron resultados.
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
         </Table>
       </div>
-
-      <div className="space-x-2 py-4 mx-2 flex justify-between items-center">
-        <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
-        </div>
-
-        <div className="flex items-center justify-end space-x-2 ">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Next
-          </Button>
-        </div>
+      <div className="flex items-center justify-end space-x-2 py-4">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
+        >
+          Anterior
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
+        >
+          Siguiente
+        </Button>
       </div>
-
-      <Select
-        onValueChange={(value) => {
-          table.setPageSize(+value);
-        }}
-      >
-        <SelectTrigger className="w-[180px] m-2">
-          <SelectValue placeholder="10 Filas" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Rows per page</SelectLabel>
-            <SelectItem value="10">10</SelectItem>
-            <SelectItem value="20">20</SelectItem>
-            <SelectItem value="30">30</SelectItem>
-            <SelectItem value="50">40</SelectItem>
-            <SelectItem value="100">100</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
     </div>
   )
 }

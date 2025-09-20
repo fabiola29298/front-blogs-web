@@ -3,7 +3,7 @@ import { Badge } from "@/src/components/ui/badge";
 import { ColumnDef, SortDirection } from "@tanstack/react-table"
 import { Blog, Status } from "@/src/interfaces/blog.interface"
 import { Button } from "../../ui/button";
-import { ChevronUp, ChevronDown, PencilLine, Trash2  } from 'lucide-react';
+import { ChevronUp, ChevronDown, PencilLine, Trash2, Heart, MessageCircle   } from 'lucide-react';
 import { formatDate } from "@/src/lib/utils"
 
 // SortedIcon component displays the sorting direction icon (ChevronUp or ChevronDown)
@@ -33,6 +33,7 @@ const variantMap: Record<Status, Variant> = {
 export const columns: ColumnDef<Blog>[] = [
   {
     accessorKey: "title",
+    enableGlobalFilter: true, 
     header: ({ column }) => {
       return (
         <Button
@@ -47,6 +48,7 @@ export const columns: ColumnDef<Blog>[] = [
   },
   {
     accessorKey: "status",
+    enableGlobalFilter: true, 
     header: ({ column }) => {
       return (
         <Button
@@ -68,9 +70,30 @@ export const columns: ColumnDef<Blog>[] = [
         </Badge>
       );
     },
-  }, 
+  },
+  {
+    accessorKey: "author",
+    enableGlobalFilter: true, 
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Autor
+          <SortedIcon isSorted={column.getIsSorted()} />
+        </Button>
+      );
+    },
+    cell: ({ row }) => {  
+      const categories = row.getValue("author") as string;
+      const categoriesText = categories.slice(0, 10);
+      return <div>{categoriesText}...</div>;
+    },
+  },
   {
     accessorKey: "categories",
+    enableGlobalFilter: false, 
     header: "Categoria",
     cell: ({ row }) => {  
       const categories = row.getValue("categories") as string[];
@@ -80,14 +103,31 @@ export const columns: ColumnDef<Blog>[] = [
   },
   {
     accessorKey: "likes",
-    header: "Me gusta",
+    enableGlobalFilter: false, 
+    header: () => {
+      return ( 
+          <div>
+            <Heart size={18}/>
+            <p className="hidden" >Likes</p>
+          </div>
+      );
+    },
   },
   {
     accessorKey: "comments",
-    header: "Comentarios",
+    enableGlobalFilter: false, 
+    header: () => {
+      return ( 
+          <div>
+            <MessageCircle size={18}/>
+            <p className="hidden">Comentarios</p>
+          </div>
+      );
+    },
   },
   {
     accessorKey: "created_at",
+    enableGlobalFilter: false, 
     header: "Creado",
     cell: ({ row }) => { 
       const created_at: Date = row.getValue("created_at");
@@ -97,6 +137,7 @@ export const columns: ColumnDef<Blog>[] = [
   },
   {
     accessorKey: "updated_at",
+    enableGlobalFilter: false, 
     header: "Actualizado",
     cell: ({ row }) => { 
       const updated_at: Date = row.getValue("updated_at");
@@ -106,6 +147,7 @@ export const columns: ColumnDef<Blog>[] = [
   },
   {
     accessorKey: "edit",
+    enableGlobalFilter: false, 
     header: "Editar",
     cell: ({ row }) => { 
       //const blog = row.original;
@@ -118,6 +160,7 @@ export const columns: ColumnDef<Blog>[] = [
   },
   {
     accessorKey: "delete",
+    enableGlobalFilter: false, 
     header: "Borrar",
     cell: ({ row }) => { 
       //const blog = row.original;
