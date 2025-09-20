@@ -16,12 +16,17 @@ export const CategoriesExplore = () => {
       <div className="flex flex-wrap gap-2">
           
         {categories.map((category) => (
-          <Badge
+          <Link 
             key={category.id} 
-            className="bg-gray-800/30 border-gray-700 hover:bg-purple-600/20 hover:border-purple-500 transition-all cursor-pointer group text-sm"
+            href={`/search?category=${category.slug}`}
           >
-            {category.title}
-          </Badge>
+            <Badge
+              
+              className="bg-gray-800/30 border-gray-700 hover:bg-purple-600/20 hover:border-purple-500 transition-all cursor-pointer group text-sm"
+            >
+              {category.title}
+            </Badge>
+          </Link>
         ))}
       </div>
       

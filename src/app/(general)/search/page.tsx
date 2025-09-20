@@ -8,6 +8,7 @@ import { BlogsGrid, SearchInput } from "@/src/components";
 
 import { getBlogs } from "@/src/data/blogs.data";
 import { categories as allCategories } from "@/src/data/categories.data";
+ 
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
@@ -57,22 +58,29 @@ export default function SearchPage() {
           onChange={(e) => setSearchQuery(e.target.value)}
         />
         {/* Botones de categorías */}
-        <div className="flex flex-wrap gap-2 my-4">
-          <Button
-            onClick={handleClearCategory}
-            className={`text-white border border-[#aaa] hover:text-purple-500 hover:border-purple-500 transition-all cursor-pointer ${selectedCategorySlug === null ? 'bg-purple-700' : 'bg-purple'}`}
-          >
-            Todas
-          </Button>
-          {allCategories.map((category) => (
+        <div className="mx-6 hidden md:block lg:block">
+          <div className="flex items-center mb-3 ">
+            <h3 className="text-xl font-bold text-white">Explorar los blogs</h3>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 my-4">
+          
+           
             <Button
-              key={category.id}
-              onClick={() => handleCategoryButtonClick(category.slug)}
-              className={`text-white border border-[#aaa] hover:text-purple-500 hover:border-purple-500 transition-all cursor-pointer ${selectedCategorySlug === category.slug.toLowerCase() ? 'bg-purple-700' : 'bg-purple'}`}
+              onClick={handleClearCategory}
+              className={`text-white border border-[#aaa] hover:text-purple-500 hover:border-purple-500 transition-all cursor-pointer ${selectedCategorySlug === null ? 'bg-purple-700' : 'bg-purple'}`}
             >
-              {category.title}
+              Todas
             </Button>
-          ))}
+            {allCategories.map((category) => (
+              <Button
+                key={category.id}
+                onClick={() => handleCategoryButtonClick(category.slug)}
+                className={`text-white border border-[#aaa] hover:text-purple-500 hover:border-purple-500 transition-all cursor-pointer ${selectedCategorySlug === category.slug.toLowerCase() ? 'bg-purple-700' : 'bg-purple'}`}
+              >
+                {category.title}
+              </Button>
+            ))}
+          </div>
         </div>
         <BlogsGrid blogs={filteredBlogs} />
       </div>
