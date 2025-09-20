@@ -1,9 +1,9 @@
 "use client"
 import { Badge } from "@/src/components/ui/badge";
-import { ColumnDef, FilterFn, Row, SortDirection } from "@tanstack/react-table"
+import { ColumnDef, SortDirection } from "@tanstack/react-table"
 import { Blog, Status } from "@/src/interfaces/blog.interface"
 import { Button } from "../../ui/button";
-import { ChevronUp, ChevronDown, Ellipsis, PencilLine, Trash2  } from 'lucide-react';
+import { ChevronUp, ChevronDown, PencilLine, Trash2  } from 'lucide-react';
 
 // SortedIcon component displays the sorting direction icon (ChevronUp or ChevronDown)
 // depending on whether the column is sorted in ascending or descending order.
@@ -61,7 +61,7 @@ export const columns: ColumnDef<Blog>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Status
+          Estado
           <SortedIcon isSorted={column.getIsSorted()} />
         </Button>
       );
