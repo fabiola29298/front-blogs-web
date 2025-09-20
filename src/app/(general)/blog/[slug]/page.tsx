@@ -2,11 +2,12 @@
 import { notFound } from 'next/navigation';
 import { getBlogs } from '@/src/data/blogs.data';
 import { formatDate } from "@/src/lib/utils"
-import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard } from "@/src/components"
+import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard, MarkdownRenderer } from "@/src/components"
 import { Button } from "@/src/components/ui/button"
 import { Calendar, Clock, Heart, MessageCircle, Share2, Bookmark } from "lucide-react"
 import Image from 'next/image';
-
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 interface Props {
   params: {
     slug: string;
@@ -24,7 +25,7 @@ export default function BlogBySlugPage( { params }: Props ) {
   }
 
   const categories = blog.categories;
-
+  
 
   return (
     
@@ -91,65 +92,16 @@ export default function BlogBySlugPage( { params }: Props ) {
               className="w-full rounded-lg"
             />
 
-            <p className="text-foreground leading-relaxed mt-8">
-              {blog.content}
-            </p>
+            {/* Article Content */}
+            <div className="my-8 text-white prose prose-lg prose-invert max-w-none">
+              
+                {/* Usamos el componente MarkdownRenderer para renderizar el contenido Markdown */}
+                <MarkdownRenderer content={blog.content} />
+              
 
-            <p className="text-foreground leading-relaxed">
-              El panorama del desarrollo web está experimentando una transformación sin precedentes. Las herramientas
-              que utilizamos, los frameworks que adoptamos y las metodologías que implementamos están evolucionando a
-              un ritmo acelerado, impulsados por las demandas de una web cada vez más compleja y las expectativas de
-              usuarios más sofisticados.
-            </p>
+            </div>
 
-            <h2 className="text-2xl font-bold text-foreground mt-8 mb-4">La Revolución de los Frameworks</h2>
-
-            <p className="text-foreground leading-relaxed">
-              React, Vue, y Angular han dominado el ecosistema durante años, pero nuevos contendientes como Svelte,
-              Solid.js y Qwik están desafiando el status quo con enfoques innovadores para la reactividad y el
-              rendimiento. Estos frameworks no solo prometen aplicaciones más rápidas, sino también una experiencia de
-              desarrollo más intuitiva.
-            </p>
-
-            <blockquote className="border-l-4 border-primary pl-6 my-8 text-lg italic text-muted-foreground">
-              &quot;La próxima generación de frameworks web no se trata solo de velocidad, sino de reimaginar cómo pensamos
-              sobre la construcción de interfaces de usuario.&quot;
-            </blockquote>
-
-            <h2 className="text-2xl font-bold text-foreground mt-8 mb-4">Inteligencia Artificial en el Desarrollo</h2>
-
-            <p className="text-foreground leading-relaxed">
-              La integración de IA en nuestro flujo de trabajo diario ya no es ciencia ficción. Desde GitHub Copilot
-              hasta herramientas especializadas como v0, estamos presenciando cómo la inteligencia artificial puede
-              acelerar significativamente el proceso de desarrollo, permitiendo a los desarrolladores enfocarse en
-              problemas de mayor nivel.
-            </p>
-
-            <h3 className="text-xl font-semibold text-foreground mt-6 mb-3">
-              Herramientas que Están Cambiando el Juego
-            </h3>
-
-            <ul className="space-y-2 text-foreground">
-              <li>
-                • <strong>Asistentes de código IA:</strong> Autocompletado inteligente y generación de código
-              </li>
-              <li>
-                • <strong>Optimización automática:</strong> Herramientas que mejoran el rendimiento sin intervención
-                manual
-              </li>
-              <li>
-                • <strong>Testing inteligente:</strong> Generación automática de casos de prueba
-              </li>
-              <li>
-                • <strong>Debugging asistido:</strong> Identificación y solución de errores con IA
-              </li>
-            </ul>
-
-            <p className="text-foreground leading-relaxed mt-6">
-              El futuro del desarrollo web no se trata de reemplazar a los desarrolladores, sino de empoderarlos con
-              herramientas más inteligentes que les permitan crear experiencias excepcionales de manera más eficiente.
-              La clave está en adaptarse y aprender a trabajar en armonía con estas nuevas tecnologías.
-            </p>
+            
           </div>
 
           {/* Article Footer */}
