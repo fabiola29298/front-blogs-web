@@ -1,3 +1,4 @@
+//src/interfaces/blog.interface.ts
 export interface Blog {
   id: string;
   title: string;

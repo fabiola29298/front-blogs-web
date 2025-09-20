@@ -4,6 +4,7 @@ import { ColumnDef, SortDirection } from "@tanstack/react-table"
 import { Blog, Status } from "@/src/interfaces/blog.interface"
 import { Button } from "../../ui/button";
 import { ChevronUp, ChevronDown, PencilLine, Trash2  } from 'lucide-react';
+import { formatDate } from "@/src/lib/utils"
 
 // SortedIcon component displays the sorting direction icon (ChevronUp or ChevronDown)
 // depending on whether the column is sorted in ascending or descending order.
@@ -27,16 +28,7 @@ const variantMap: Record<Status, Variant> = {
   Borrador: "gray",
   Archivado: "gray",
 };
-
-// formatDate function formats the given Date object into a string with "dd-mm-yy" format.
-// It uses the `toLocaleDateString` method with Spanish locale (es-ES) to format the date.
-const formatDate = (date: Date): string => {
-  return date.toLocaleDateString("es-ES", {
-    day: "numeric",   // Día del mes
-    month: "numeric", // Mes en número
-    year: "2-digit",  // Año con dos dígitos
-  });
-};
+ 
 
 export const columns: ColumnDef<Blog>[] = [
   {

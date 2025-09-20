@@ -8,7 +8,7 @@ const iconSize = 12;
 const navItems = [
   {path: '/home', text: 'Inicio',icon: <House size={iconSize} />},
   {path: '/search', text: 'Search',icon: <Library size={iconSize} />},
-  {path: '/search/blog', text: 'Blog',icon: <Folder size={iconSize} />},
+  {path: '/blog/mi-primer-blog', text: 'Blog',icon: <Folder size={iconSize} />},
 
   {path: '/my-profile', text: 'My Profile',icon: <Folder size={iconSize} />},
   {path: '/my-profile/new-blog', text: 'New Blog',icon: <Folder size={iconSize} />}, 
@@ -29,7 +29,7 @@ export const Navbar = () => {
             </div>
             {/* Menu Center */ }
             <div className="hidden md:block">
-             <div className="ml-10 flex items-baseline">
+             <div className="ml-10 flex gap-4 items-baseline">
               {
                 navItems.map ( navItem => (
                    <ActiveLink key={navItem.path} { ...navItem }  /> 

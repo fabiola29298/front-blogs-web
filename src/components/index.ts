@@ -4,7 +4,7 @@ export * from './ui/active-link/ActiveLink';
 
 export * from './ui/footer/Footer'; 
 export * from './ui/sidebar/Sidebar'; 
-export * from './ui/not-found/PageNotFound'; 
+export * from './ui/not-found/PageNotFound';  
  
 
 // main sections 
@@ -16,11 +16,14 @@ export * from './home/categories-explore/CategoriesExplore';
 
 // search section
 
-export * from './search/blogs-grid/BlogsGrid'
-export * from './search/blogs-grid/SearchInput'
+export * from './search/blogs-grid/BlogsGrid';
+export * from './search/blogs-grid/SearchInput';
 
 // my profile section
 
-export * from './my-profile/create-blog-button/CreateBlogButton'
-export * from './my-profile/user-info-card/UserInfoCard' 
-export * from './my-profile/my-blogs-data-table/MyBlogsDataTable' 
+export * from './my-profile/create-blog-button/CreateBlogButton';
+export * from './my-profile/user-info-card/UserInfoCard' ;
+export * from './my-profile/my-blogs-data-table/MyBlogsDataTable' ;
+
+// blog
+export * from './blog/CategoriesList'
