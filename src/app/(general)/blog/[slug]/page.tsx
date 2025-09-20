@@ -3,9 +3,7 @@ import { notFound } from 'next/navigation';
 import { getBlogs } from '@/src/data/blogs.data';
 import { formatDate } from "@/src/lib/utils"
 import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard } from "@/src/components"
-import { Badge } from "@/src/components/ui/badge"
 import { Button } from "@/src/components/ui/button"
-import { Card, CardContent, CardHeader } from "@/src/components/ui/card"
 import { Calendar, Clock, Heart, MessageCircle, Share2, Bookmark } from "lucide-react"
 import Image from 'next/image';
 
@@ -169,8 +167,8 @@ export default function BlogBySlugPage( { params }: Props ) {
               </div>
               <div className="flex items-center gap-2">
                 <Button variant="outline" size="sm">
-                  <Share2 className="w-4 h-4 mr-2" />
-                  Compartir
+                  <Share2 color="#aaa" className="w-4 h-4 mr-2" />
+                  <span className="text-[#aaa]">Compartir</span>
                 </Button>
               </div>
             </div>
