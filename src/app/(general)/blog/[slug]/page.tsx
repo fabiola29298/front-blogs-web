@@ -1,13 +1,16 @@
 //src/app/(general)/blog/[slug]/page.tsx
+
+import Image from 'next/image'; 
 import { notFound } from 'next/navigation';
-import { getBlogs } from '@/src/data/blogs.data';
-import { formatDate } from "@/src/lib/utils"
-import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard, MarkdownRenderer } from "@/src/components"
+
 import { Button } from "@/src/components/ui/button"
+import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard, MarkdownRenderer } from "@/src/components"
+
+import { formatDate } from "@/src/lib/utils"
+import { getBlogs } from '@/src/data/blogs.data';
+
 import { Calendar, Clock, Heart, MessageCircle, Share2, Bookmark } from "lucide-react"
-import Image from 'next/image';
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
+
 interface Props {
   params: {
     slug: string;
