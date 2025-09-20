@@ -8,7 +8,7 @@ interface CategoriesListProps {
 export const CategoriesList = ({ categories }: CategoriesListProps) => {
   return (
     <div className="flex flex-wrap gap-2">
-      <h3 className="font-semibold text-foreground text-sm">Categorias:</h3>
+      <h3 className="font-semibold text-[#aaa] text-sm">Categorias:</h3>
       {/* Mapear sobre el array de categorías y renderizar un Badge para cada categoría */}
       {categories.map((category, index) => (
         <Badge key={index} variant="secondary">

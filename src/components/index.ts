@@ -27,3 +27,6 @@ export * from './my-profile/my-blogs-data-table/MyBlogsDataTable' ;
 
 // blog
 export * from './blog/CategoriesList'
+export * from './blog/UserInfoCardContent'
+export * from './blog/SuggestionsCard'
+export * from './blog/TopicsCard'

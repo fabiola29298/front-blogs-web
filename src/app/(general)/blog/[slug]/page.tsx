@@ -2,12 +2,10 @@
 import { notFound } from 'next/navigation';
 import { getBlogs } from '@/src/data/blogs.data';
 import { formatDate } from "@/src/lib/utils"
-import { CategoriesList } from "@/src/components"
-import { Avatar, AvatarFallback, AvatarImage } from "@/src/components/ui/avatar"
+import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard } from "@/src/components"
 import { Badge } from "@/src/components/ui/badge"
 import { Button } from "@/src/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/src/components/ui/card"
-import { Separator } from "@/src/components/ui/separator"
 import { Calendar, Clock, Heart, MessageCircle, Share2, Bookmark } from "lucide-react"
 import Image from 'next/image';
 
@@ -32,7 +30,7 @@ export default function BlogBySlugPage( { params }: Props ) {
 
   return (
     
-  <div className="min-h-screen bg-background">
+  <div className="min-h-screen">
      
 
     <div className="container mx-auto px-4 py-8">
@@ -43,11 +41,11 @@ export default function BlogBySlugPage( { params }: Props ) {
           <div className="space-y-6">
             <CategoriesList categories={categories}/> 
 
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground leading-tight text-balance">
+            <h1 className="text-4xl lg:text-5xl font-bold text-white leading-tight text-balance">
               {blog.title}
             </h1>
 
-            <p className="text-xl text-muted-foreground leading-relaxed text-pretty">
+            <p className="text-xl text-[#aaa] leading-relaxed text-pretty">
               {blog.description}
             </p>
 
@@ -95,7 +93,7 @@ export default function BlogBySlugPage( { params }: Props ) {
               className="w-full rounded-lg"
             />
 
-            <p className="text-foreground leading-relaxed">
+            <p className="text-foreground leading-relaxed mt-8">
               {blog.content}
             </p>
 
@@ -182,153 +180,15 @@ export default function BlogBySlugPage( { params }: Props ) {
         {/* Sidebar */}
         <aside className="space-y-6">
           {/* Author Info */}
-          <Card className="bg-card border-border">
-            <CardHeader className="pb-4">
-              <div className="flex items-start gap-4">
-                <Avatar className="w-16 h-16">
-                  <AvatarImage src="/professional-developer-portrait.png" />
-                  <AvatarFallback>AM</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{blog.author}</h3>
-                  <p className="text-sm text-muted-foreground">Senior Full Stack Developer</p>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-0">
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                Desarrolladora apasionada con más de 8 años de experiencia en tecnologías web modernas. Especializada
-                en React, Node.js y arquitecturas escalables.
-              </p>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
-                <span>2.3k seguidores</span>
-                <span>•</span>
-                <span>156 artículos</span>
-              </div>
-              <Button className="w-full" size="sm">
-                Seguir
-              </Button>
-            </CardContent>
-          </Card>
+          <UserInfoCardContent authorName={blog.author}/>
+          
 
           {/* Suggested Posts */}
-          <Card className="bg-card border-border">
-            <CardHeader>
-              <h3 className="font-semibold text-foreground">Artículos Recomendados</h3>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-3">
-                <article className="group cursor-pointer">
-                  <h4 className="font-medium text-foreground group-hover:text-primary transition-colors leading-snug text-balance">
-                    Optimización de Performance en React: Técnicas Avanzadas
-                  </h4>
-                  <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                    <span>Carlos Ruiz</span>
-                    <span>•</span>
-                    <span>5 min</span>
-                  </div>
-                </article>
-
-                <Separator />
-
-                <article className="group cursor-pointer">
-                  <h4 className="font-medium text-foreground group-hover:text-primary transition-colors leading-snug text-balance">
-                    TypeScript 5.0: Nuevas Características que Debes Conocer
-                  </h4>
-                  <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                    <span>María González</span>
-                    <span>•</span>
-                    <span>7 min</span>
-                  </div>
-                </article>
-
-                <Separator />
-
-                <article className="group cursor-pointer">
-                  <h4 className="font-medium text-foreground group-hover:text-primary transition-colors leading-snug text-balance">
-                    Arquitectura de Microservicios con Node.js y Docker
-                  </h4>
-                  <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                    <span>Diego López</span>
-                    <span>•</span>
-                    <span>12 min</span>
-                  </div>
-                </article>
-
-                <Separator />
-
-                <article className="group cursor-pointer">
-                  <h4 className="font-medium text-foreground group-hover:text-primary transition-colors leading-snug text-balance">
-                    CSS Grid vs Flexbox: Cuándo Usar Cada Uno
-                  </h4>
-                  <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                    <span>Laura Fernández</span>
-                    <span>•</span>
-                    <span>6 min</span>
-                  </div>
-                </article>
-              </div>
-            </CardContent>
-          </Card>
+          <SuggestionsCard categories={blog.categories}/>
 
           {/* Topics */}
-          <Card className="bg-card border-border">
-            <CardHeader>
-              <h3 className="font-semibold text-foreground">Temas Populares</h3>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  JavaScript
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  React
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  TypeScript
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  Next.js
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  Node.js
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  CSS
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  DevOps
-                </Badge>
-                <Badge
-                  variant="secondary"
-                  className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  IA
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
+          <TopicsCard/>
+          
         </aside>
       </div>
     </div>
