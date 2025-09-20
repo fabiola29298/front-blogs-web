@@ -2,16 +2,18 @@
 import { titleFont } from '@/src/config/fonts';
 
 import Link from 'next/link'; 
-import { House, Folder, Library } from 'lucide-react';
+//import { House, Folder, Library } from 'lucide-react';
 import { ActiveLink } from '../active-link/ActiveLink';
-const iconSize = 12;
+//const iconSize = 12;
+//,icon: <House size={iconSize} />
 const navItems = [
-  {path: '/home', text: 'Inicio',icon: <House size={iconSize} />},
-  {path: '/search', text: 'Search',icon: <Library size={iconSize} />},
-  {path: '/blog/mi-primer-blog', text: 'Blog',icon: <Folder size={iconSize} />},
+  {path: '/home', text: 'Inicio'},
+  {path: '/search', text: 'Search'},
+  {path: '/blog/mi-primer-blog', text: 'Blog'},
 
-  {path: '/my-profile', text: 'My Profile',icon: <Folder size={iconSize} />},
-  {path: '/my-profile/new-blog', text: 'New Blog',icon: <Folder size={iconSize} />}, 
+  {path: '/my-profile', text: 'My Profile'},
+  {path: '/my-profile/new-blog', text: 'New Blog'}, 
+  {path: '/admin', text: 'Admin'}, 
 ]
 
 export const Navbar = () => {
