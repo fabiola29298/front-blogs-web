@@ -1,20 +1,28 @@
+//src/components/search/blogs-grid/BlogsGrid.tsx
 "use client"
+
+import React from "react";
+
 import { Button } from "@/src/components/ui/button";
- 
- 
 import { Input } from "@/src/components/ui/input" 
-import { cn } from "@/src/lib/utils"
 import { Search, Tag } from "lucide-react"
-import Image from "next/image" 
-import type React from "react" // Import React 
-import { Card, CardContent   } from "@/src/components/ui/card"  
-
-
-const categories = ["Desarrollo Web", "Diseño", "Tecnología",  "Productividad", "Tutoriales"]
-
  
+import { categories } from "@/src/data/categories.data";
 
-export const SearchInput = () => {
+interface SearchInputProps {
+  value: string; // El valor actual del input de búsqueda
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; // Función para actualizar el valor
+  selectedCategory: string | null; // La categoría seleccionada
+  setSelectedCategory: (category: string | null) => void; // Función para actualizar la categoría seleccionada
+}
+
+export const SearchInput : React.FC<SearchInputProps> = ({ 
+  value,
+    onChange,
+    selectedCategory,
+    setSelectedCategory,
+  }) => {
+  
   return (
 
   <section className="p-6">
@@ -30,6 +38,8 @@ export const SearchInput = () => {
         <Input
           type="text"
           placeholder="Buscar blogs..."
+          value={value} 
+          onChange={onChange}
           className="pl-10 bg-gray-800/50 border-gray-700 text-white placeholder-gray-400 focus:border-purple-500"
         />
       </div>
@@ -43,24 +53,28 @@ export const SearchInput = () => {
         </div>
     </div>
 
-    {/* Grid de categorías */}
-    <div className="flex items-center my-4"> 
-      <h3 className="text-sm font-semibold text-white">Categorias</h3>
-    </div>
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-2 gap-y-4">
-      {categories.map((category, index) => (
-        <Card
-          key={index}
-          className="py-1 justify-center bg-gray-800/30 border-gray-700 hover:bg-purple-600/20 hover:border-purple-500 transition-all cursor-pointer group"
+     {/* Botones de categorías */}
+    <div className="flex flex-wrap gap-2 my-4">
+      {categories.map((category) => (
+        <button
+          key={category.id}
+          onClick={() =>
+            setSelectedCategory(
+              selectedCategory === category.title ? null : category.title
+            )
+          }
+          className={`px-4 py-1 rounded-full border transition-colors ${
+            selectedCategory === category.title
+              ? "bg-primary text-white border-primary"
+              : "bg-transparent text-white border-white/40 hover:bg-white/10"
+          }`}
         >
-          <CardContent className="p-1 text-center">
-            <h4 className="font-semibold text-white text-sm group-hover:text-purple-300 transition-colors">{category}</h4>
-            
-          </CardContent>
-        </Card>
+          {category.title}
+        </button>
       ))}
     </div>
 
+     
   </section>
 
 );
