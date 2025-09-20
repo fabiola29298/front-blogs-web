@@ -1,7 +1,7 @@
 
 import { Tag } from "lucide-react"
 import { Button } from "@/src/components/ui/button"  
-import { categories } from "@/src/data/categories.data"; // Asegúrate de importar el array de categorías
+import { categories } from "@/src/data/categories.data";  
 import Link from 'next/link';
 import { Badge } from "@/src/components/ui/badge";
  

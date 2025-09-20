@@ -7,6 +7,7 @@ export interface Blog {
   images: string[];
   content: string; 
   categories: string[];
+  category_slugs: string[];
   author: string; 
   status: Status;
   likes: number;

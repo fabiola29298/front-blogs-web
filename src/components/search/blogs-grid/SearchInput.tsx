@@ -6,21 +6,15 @@ import React from "react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input" 
 import { Search, Tag } from "lucide-react"
- 
-import { categories } from "@/src/data/categories.data";
 
 interface SearchInputProps {
   value: string; // El valor actual del input de búsqueda
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; // Función para actualizar el valor
-  selectedCategory: string | null; // La categoría seleccionada
-  setSelectedCategory: (category: string | null) => void; // Función para actualizar la categoría seleccionada
-}
+   }
 
 export const SearchInput : React.FC<SearchInputProps> = ({ 
   value,
-    onChange,
-    selectedCategory,
-    setSelectedCategory,
+  onChange
   }) => {
   
   return (
@@ -53,26 +47,7 @@ export const SearchInput : React.FC<SearchInputProps> = ({
         </div>
     </div>
 
-     {/* Botones de categorías */}
-    <div className="flex flex-wrap gap-2 my-4">
-      {categories.map((category) => (
-        <button
-          key={category.id}
-          onClick={() =>
-            setSelectedCategory(
-              selectedCategory === category.title ? null : category.title
-            )
-          }
-          className={`px-4 py-1 rounded-full border transition-colors ${
-            selectedCategory === category.title
-              ? "bg-primary text-white border-primary"
-              : "bg-transparent text-white border-white/40 hover:bg-white/10"
-          }`}
-        >
-          {category.title}
-        </button>
-      ))}
-    </div>
+
 
      
   </section>

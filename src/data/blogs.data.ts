@@ -1,6 +1,5 @@
-//src/data/blogs.data.ts
-import { Blog } from '../interfaces/blog.interface';
-  
+import { Blog } from '../interfaces/blog.interface'; 
+
 const blogs: Blog[] = [
   // Blogs de Carlos Pérez
   {
@@ -10,7 +9,8 @@ const blogs: Blog[] = [
     description: 'Un blog sobre mis primeras experiencias en tecnología.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'Aquí hablo sobre mi primer proyecto de desarrollo web...',
-    categories: ['Tecnología', 'Desarrollo Web','Machine Learning'],
+    categories: ['Tecnología', 'Desarrollo Web', 'Machine Learning'],
+    category_slugs: ['tecnologia', 'desarrollo-web', 'machine-learning'],  
     author: 'Carlos Pérez',
     status: 'Publico',
     likes: 120,
@@ -26,7 +26,8 @@ const blogs: Blog[] = [
     description: 'Lecciones clave sobre estrategias de crecimiento empresarial.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'El crecimiento no es solo marketing, es todo un enfoque...',
-    categories: ['React', 'Node.js','Front-End Development'],
+    categories: ['React', 'Node.js', 'Front-End Development'],
+    category_slugs: ['react', 'node', 'front-end-development'], 
     author: 'Carlos Pérez',
     status: 'Borrador',
     likes: 100,
@@ -35,8 +36,6 @@ const blogs: Blog[] = [
     created_at: new Date('2023-08-02T11:30:00Z'),
     updated_at: new Date('2023-08-02T11:30:00Z'),
   },
-
-  // Blogs de Ana García
   {
     id: '3',
     title: 'Mujeres en Tecnología',
@@ -44,7 +43,8 @@ const blogs: Blog[] = [
     description: 'Un blog sobre la importancia de la participación femenina en tecnología.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'El rol de las mujeres en el mundo tecnológico está creciendo...',
-    categories: ['Tecnología', 'Node.js','Inteligencia Artificial'],
+    categories: ['Tecnología', 'Node.js', 'Inteligencia Artificial'],
+    category_slugs: ['tecnologia', 'node', 'inteligencia-artifical'],  
     author: 'Ana García',
     status: 'Publico',
     likes: 80,
@@ -60,7 +60,8 @@ const blogs: Blog[] = [
     description: 'Reflexiones sobre el impacto del trabajo remoto en la vida cotidiana.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'El trabajo remoto llegó para quedarse, pero ¿cómo será en el futuro?...',
-    categories: ['Node.js', 'JavaScript'],
+    categories: ['Node.js', 'JavaScript', 'Trabajo Remoto'],
+    category_slugs: ['node', 'javascript', 'trabajo-remoto'],  
     author: 'Ana García',
     status: 'Archivado',
     likes: 70,
@@ -69,8 +70,6 @@ const blogs: Blog[] = [
     created_at: new Date('2023-07-16T10:00:00Z'),
     updated_at: new Date('2023-07-16T10:00:00Z'),
   },
-
-  // Blogs de Luis Rodríguez
   {
     id: '5',
     title: 'Emprender en la Era Digital',
@@ -78,7 +77,8 @@ const blogs: Blog[] = [
     description: 'Cómo iniciar un negocio digital desde cero.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'Iniciar un negocio digital es más fácil que nunca...',
-    categories: ['Diseño UX/UI', 'Machine Learning'],
+    categories: ['Diseño UX/UI', 'Machine Learning', 'Marketing Digital'],
+    category_slugs: ['uxui', 'machine-learning', 'marketing-digital'],
     author: 'Luis Rodríguez',
     status: 'Publico',
     likes: 70,
@@ -95,6 +95,7 @@ const blogs: Blog[] = [
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'El marketing digital es clave para cualquier marca...',
     categories: ['Diseño UX/UI', 'Machine Learning', 'DevOps'],
+    category_slugs: ['uxui', 'machine-learning', 'devops'],
     author: 'Luis Rodríguez',
     status: 'Borrador',
     likes: 70,
@@ -103,7 +104,6 @@ const blogs: Blog[] = [
     created_at: new Date('2023-06-26T14:00:00Z'),
     updated_at: new Date('2023-06-26T14:00:00Z'),
   },
-
   // Blogs de María Fernández
   {
     id: '7',
@@ -112,7 +112,8 @@ const blogs: Blog[] = [
     description: 'Estrategias para liderar equipos de trabajo a distancia.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'Liderar un equipo remoto tiene sus propios desafíos...',
-    categories: ['Programación Backend', 'Trabajo Remoto'],
+    categories: ['Programación Backend', 'Trabajo Remoto', 'Tecnología'],
+    category_slugs: ['backend', 'trabajo-remoto', 'tecnologia'], 
     author: 'María Fernández',
     status: 'Publico',
     likes: 70,
@@ -128,7 +129,8 @@ const blogs: Blog[] = [
     description: 'Un análisis sobre cómo el bienestar impacta la productividad laboral.',
     images: ['https://placehold.co/600x400/EEE/31343C'],
     content: 'El bienestar mental y físico son fundamentales para un buen desempeño...',
-    categories: ['Programación Backend', 'Salud'],
+    categories: ['Programación Backend', 'Tecnología'],
+    category_slugs: ['backend', 'tecnologia'], 
     author: 'María Fernández',
     status: 'Archivado',
     likes: 70,
@@ -137,6 +139,8 @@ const blogs: Blog[] = [
     created_at: new Date('2023-05-31T15:30:00Z'),
     updated_at: new Date('2023-05-31T15:30:00Z'),
   },
+
+
 ];
 
 export function getBlogs(): Blog[] {
