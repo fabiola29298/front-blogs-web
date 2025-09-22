@@ -18,6 +18,7 @@ import { CircleUser } from 'lucide-react';
 
 interface BlogsGridProps {
   blogs: Blog[]; // Recibe los blogs filtrados como prop
+  loading: boolean;
 }
 
 export const BlogsGrid: React.FC<BlogsGridProps> = ({ blogs })  => {
@@ -32,7 +33,7 @@ export const BlogsGrid: React.FC<BlogsGridProps> = ({ blogs })  => {
                 <Image
                   width={ 800 }
                   height={ 800 }
-                  src={blog.images[0] || "https://via.placeholder.com/600x400"}
+                  src={blog.featuredImageUrl || "https://via.placeholder.com/600x400"}
                   alt={blog.title}
                   className="w-full h-full object-cover"
                 />
@@ -40,15 +41,15 @@ export const BlogsGrid: React.FC<BlogsGridProps> = ({ blogs })  => {
             <CardHeader className="">
            
               <CardTitle className="text-sm font-bold text-white">{blog.title}</CardTitle>
-              <CardDescription className="text-xs text-gray-100">{blog.description.slice(0, 50)}...</CardDescription>
+              <CardDescription className="text-xs text-gray-100">{blog.content.slice(0, 50)}...</CardDescription>
             </CardHeader>
 
             <CardContent className="">
            
-              <p className="text-sm text-[#aaa] flex flex-row"><CircleUser size={18} className="mr-2"/>Autor: {blog.author}</p>
+              <p className="text-sm text-[#aaa] flex flex-row"><CircleUser size={18} className="mr-2"/>Autor: {blog.author.username}</p>
             </CardContent>
             <CardFooter>
-              <FooterBlogsCard likes={blog.likes} comments={blog.comments}/>
+              <FooterBlogsCard likes={blog.likesCount} comments={blog.commentsCount}/>
             </CardFooter>
           </Card>
         </a>
