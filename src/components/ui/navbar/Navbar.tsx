@@ -8,8 +8,7 @@ import { ActiveLink } from '../active-link/ActiveLink';
 //,icon: <House size={iconSize} />
 const navItems = [
   {path: '/home', text: 'Inicio'},
-  {path: '/search', text: 'Search'},
-  {path: '/blog/mi-primer-blog', text: 'Blog'},
+  {path: '/search', text: 'Search'}, 
 
   {path: '/my-profile', text: 'My Profile'},
   {path: '/my-profile/new-blog', text: 'New Blog'}, 

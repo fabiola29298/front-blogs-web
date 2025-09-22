@@ -7,9 +7,10 @@ interface Props {
     categories: string[]; 
 }
 
-export const SuggestionsCard = ({ categories }: Props ) => {
+export const SuggestionsCard = async ({ categories }: Props ) => {
  // Obtener los blogs
-  const blogs: Blog[] = getBlogs();  const filteredBlogs = blogs.filter((blog) =>
+  const blogs: Blog[] = await getBlogs();  
+  const filteredBlogs = blogs.filter((blog) =>
     blog.categories.some((category) => categories.includes(category))
   );
 
@@ -31,9 +32,9 @@ export const SuggestionsCard = ({ categories }: Props ) => {
                           {blog.title}
                         </h4>
                         <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                          <span>{blog.author}</span>
+                          <span>{blog.author.fullName}</span>
                           <span>•</span>
-                          <span>{blog.lecture_time} min</span>
+                          <span>{blog.readingTimeMinutes} min</span>
                         </div>
                       </article>
                       <Separator />

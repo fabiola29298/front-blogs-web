@@ -24,9 +24,9 @@ type Variant = "default" | "gray" | "green" ;  // Los valores válidos de varian
 // Mapping of status to corresponding badge color/variant.
 // It maps each status to a color variant used in the Badge component.
 const variantMap: Record<Status, Variant> = {
-  Publico: "green",
-  Borrador: "gray",
-  Archivado: "gray",
+  Published: "green",
+  draft: "gray",
+  archived: "gray",
 };
  
 
@@ -79,28 +79,26 @@ export const columns: ColumnDef<Blog>[] = [
     },
   },
   {
-    accessorKey: "likes",
+    accessorKey: "likesCount",
     header: "Me gusta",
   },
   {
-    accessorKey: "comments",
+    accessorKey: "commentsCount",
     header: "Comentarios",
   },
   {
-    accessorKey: "created_at",
+    accessorKey: "createdAt",
     header: "Creado",
     cell: ({ row }) => { 
-      const created_at: Date = row.getValue("created_at");
-      const smallDate = formatDate(created_at);
+      const smallDate = formatDate(row.getValue("createdAt"));
       return <div className="text-right font-medium">{smallDate}</div>;
     },
   },
   {
-    accessorKey: "updated_at",
+    accessorKey: "updatedAt",
     header: "Actualizado",
     cell: ({ row }) => { 
-      const updated_at: Date = row.getValue("updated_at");
-      const smallDate = formatDate(updated_at);
+      const smallDate = formatDate(row.getValue("updatedAt"));
       return <div className="text-right font-medium">{smallDate}</div>;
     },
   },

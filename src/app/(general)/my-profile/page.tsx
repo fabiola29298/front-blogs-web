@@ -5,14 +5,10 @@ import { columns } from "@/src/components/my-profile/my-blogs-data-table/columns
 import type { Blog } from "@/src/interfaces/blog.interface"
 import { getBlogs } from "@/src/data/blogs.data"
 import { DataTable } from "@/src/components/my-profile/my-blogs-data-table/data-table"
- 
-async function getData(): Promise<Blog[]> {
-  // Fetch data from your API here.
-  return getBlogs();
-}
+
 
 export default async function MyProfilePage() {
-  const data = await getData()
+  const data : Blog[] = await getBlogs();
 
 
   return (

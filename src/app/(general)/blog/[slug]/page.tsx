@@ -8,6 +8,7 @@ import { CategoriesList, UserInfoCardContent, SuggestionsCard, TopicsCard, Markd
 
 import { formatDate } from "@/src/lib/utils"
 import { getBlogs } from '@/src/data/blogs.data';
+import { Blog } from "@/src/interfaces/blog.interface";
 
 import { Calendar, Clock, Heart, MessageCircle, Share2, Bookmark } from "lucide-react"
 
@@ -17,10 +18,10 @@ interface Props {
   };
 }
 
-export default function BlogBySlugPage( { params }: Props ) {
+export default async function BlogBySlugPage( { params }: Props ) {
 
   const { slug } = params;
-  const dataBlogs =  getBlogs();
+  const dataBlogs : Blog[] = await getBlogs();
   const blog = dataBlogs.find( blog => blog.slug === slug );
 
   if ( !blog ) {
@@ -54,11 +55,11 @@ export default function BlogBySlugPage( { params }: Props ) {
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                <span>{formatDate(blog.created_at)}</span>
+                <span>{formatDate(blog.createdAt)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                <span>{blog.lecture_time} min de lectura</span>
+                <span>{blog.readingTimeMinutes} min de lectura</span>
               </div>
             </div>
 
@@ -67,11 +68,11 @@ export default function BlogBySlugPage( { params }: Props ) {
               <div className="flex items-center gap-4">
                 <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
                   <Heart className="w-4 h-4 mr-2" />
-                  {blog.likes}
+                  {blog.likesCount}
                 </Button>
                 <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
                   <MessageCircle className="w-4 h-4 mr-2" />
-                  {blog.comments}
+                  {blog.commentsCount}
                 </Button>
               </div>
               <div className="flex items-center gap-2">
@@ -90,7 +91,7 @@ export default function BlogBySlugPage( { params }: Props ) {
             <Image
               width={ 800 }
               height={ 800 }
-              src={blog.images[0]}
+              src={blog.featuredImageUrl}
               alt="Workspace de desarrollo web moderno"
               className="w-full rounded-lg"
             />
@@ -133,7 +134,7 @@ export default function BlogBySlugPage( { params }: Props ) {
         {/* Sidebar */}
         <aside className="space-y-6">
           {/* Author Info */}
-          <UserInfoCardContent authorName={blog.author}/>
+          <UserInfoCardContent authorName={blog.author.fullName}/>
           
 
           {/* Suggested Posts */}

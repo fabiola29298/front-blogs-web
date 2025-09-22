@@ -18,7 +18,7 @@ export interface Blog {
   description: string; 
 }
 
-export type Status = 'Publico'|'Borrador'|'Archivado';
+export type Status = 'Published'|'draft'|'archived';
 
 export interface Author {
   id: number;
