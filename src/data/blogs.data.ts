@@ -1,148 +1,32 @@
-import { Blog } from '../interfaces/blog.interface'; 
+// src/data/blogs.data.ts
 
-const blogs: Blog[] = [
-  // Blogs de Carlos Pérez
-  {
-    id: '1',
-    title: 'Mi Primer Blog',
-    slug: 'mi-primer-blog',
-    description: 'Un blog sobre mis primeras experiencias en tecnología.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'Aquí hablo sobre mi primer proyecto de desarrollo web...',
-    categories: ['Tecnología', 'Desarrollo Web', 'Machine Learning'],
-    category_slugs: ['tecnologia', 'desarrollo-web', 'machine-learning'],  
-    author: 'Carlos Pérez',
-    status: 'Publico',
-    likes: 120,
-    comments: 5,
-    lecture_time: 5,
-    created_at: new Date('2023-08-01T10:00:00Z'),
-    updated_at: new Date('2023-08-01T10:00:00Z'),
-  },
-  {
-    id: '2',
-    title: 'Lecciones de Growth',
-    slug: 'lecciones-de-growth',
-    description: 'Lecciones clave sobre estrategias de crecimiento empresarial.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'El crecimiento no es solo marketing, es todo un enfoque...',
-    categories: ['React', 'Node.js', 'Front-End Development'],
-    category_slugs: ['react', 'node', 'front-end-development'], 
-    author: 'Carlos Pérez',
-    status: 'Borrador',
-    likes: 100,
-    comments: 15,
-    lecture_time: 6,
-    created_at: new Date('2023-08-02T11:30:00Z'),
-    updated_at: new Date('2023-08-02T11:30:00Z'),
-  },
-  {
-    id: '3',
-    title: 'Mujeres en Tecnología',
-    slug: 'mujeres-en-tecnologia',
-    description: 'Un blog sobre la importancia de la participación femenina en tecnología.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'El rol de las mujeres en el mundo tecnológico está creciendo...',
-    categories: ['Tecnología', 'Node.js', 'Inteligencia Artificial'],
-    category_slugs: ['tecnologia', 'node', 'inteligencia-artifical'],  
-    author: 'Ana García',
-    status: 'Publico',
-    likes: 80,
-    comments: 5,
-    lecture_time: 7,
-    created_at: new Date('2023-07-15T09:30:00Z'),
-    updated_at: new Date('2023-07-15T09:30:00Z'),
-  },
-  {
-    id: '4',
-    title: 'El Futuro del Trabajo Remoto',
-    slug: 'futuro-del-trabajo-remoto',
-    description: 'Reflexiones sobre el impacto del trabajo remoto en la vida cotidiana.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'El trabajo remoto llegó para quedarse, pero ¿cómo será en el futuro?...',
-    categories: ['Node.js', 'JavaScript', 'Trabajo Remoto'],
-    category_slugs: ['node', 'javascript', 'trabajo-remoto'],  
-    author: 'Ana García',
-    status: 'Archivado',
-    likes: 70,
-    comments: 5,
-    lecture_time: 7,
-    created_at: new Date('2023-07-16T10:00:00Z'),
-    updated_at: new Date('2023-07-16T10:00:00Z'),
-  },
-  {
-    id: '5',
-    title: 'Emprender en la Era Digital',
-    slug: 'emprender-en-la-era-digital',
-    description: 'Cómo iniciar un negocio digital desde cero.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'Iniciar un negocio digital es más fácil que nunca...',
-    categories: ['Diseño UX/UI', 'Machine Learning', 'Marketing Digital'],
-    category_slugs: ['uxui', 'machine-learning', 'marketing-digital'],
-    author: 'Luis Rodríguez',
-    status: 'Publico',
-    likes: 70,
-    comments: 5,
-    lecture_time: 9,
-    created_at: new Date('2023-06-25T11:45:00Z'),
-    updated_at: new Date('2023-06-25T11:45:00Z'),
-  },
-  {
-    id: '6',
-    title: 'Marketing en Redes Sociales',
-    slug: 'marketing-en-redes-sociales',
-    description: 'Estrategias efectivas para aumentar tu presencia en redes sociales.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'El marketing digital es clave para cualquier marca...',
-    categories: ['Diseño UX/UI', 'Machine Learning', 'DevOps'],
-    category_slugs: ['uxui', 'machine-learning', 'devops'],
-    author: 'Luis Rodríguez',
-    status: 'Borrador',
-    likes: 70,
-    comments: 5,
-    lecture_time: 6,
-    created_at: new Date('2023-06-26T14:00:00Z'),
-    updated_at: new Date('2023-06-26T14:00:00Z'),
-  },
-  // Blogs de María Fernández
-  {
-    id: '7',
-    title: 'Cómo Gestionar un Equipo Remoto',
-    slug: 'gestionar-equipo-remoto',
-    description: 'Estrategias para liderar equipos de trabajo a distancia.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'Liderar un equipo remoto tiene sus propios desafíos...',
-    categories: ['Programación Backend', 'Trabajo Remoto', 'Tecnología'],
-    category_slugs: ['backend', 'trabajo-remoto', 'tecnologia'], 
-    author: 'María Fernández',
-    status: 'Publico',
-    likes: 70,
-    comments: 5,
-    lecture_time: 10,
-    created_at: new Date('2023-05-30T14:00:00Z'),
-    updated_at: new Date('2023-05-30T14:00:00Z'),
-  },
-  {
-    id: '8',
-    title: 'La Ciencia del Bienestar',
-    slug: 'ciencia-del-bienestar',
-    description: 'Un análisis sobre cómo el bienestar impacta la productividad laboral.',
-    images: ['https://placehold.co/600x400/EEE/31343C'],
-    content: 'El bienestar mental y físico son fundamentales para un buen desempeño...',
-    categories: ['Programación Backend', 'Tecnología'],
-    category_slugs: ['backend', 'tecnologia'], 
-    author: 'María Fernández',
-    status: 'Archivado',
-    likes: 70,
-    comments: 5,
-    lecture_time: 5,
-    created_at: new Date('2023-05-31T15:30:00Z'),
-    updated_at: new Date('2023-05-31T15:30:00Z'),
-  },
+import { ApiResponse, Blog } from "@/src/interfaces/blog.interface";
 
+//const API_URL = 'http://localhost:3001/api/v1/posts';
+const API_URL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/posts`;
 
-];
+export async function getBlogs(): Promise<Blog[]> {
+  try {
+    const response = await fetch(API_URL, {
+      next: { revalidate: 60 }, // Revalida los datos cada 60 segundos
+    });
 
-export function getBlogs(): Blog[] {
-  return blogs;
+    if (!response.ok) {
+      console.error(`Error al obtener los blogs: ${response.status} ${response.statusText}`);
+      throw new Error('Failed to fetch blogs');
+    }
+
+    const result: ApiResponse = await response.json();
+
+     
+    if (!result.success || !Array.isArray(result.data)) {
+        console.error("La respuesta de la API no tiene el formato esperado:", result);
+        throw new Error("Invalid API response format");
+    }
+
+    return result.data;  
+  } catch (error) {
+    console.error("Hubo un problema con la operación fetch:", error);
+    return [];  
+  }
 }
