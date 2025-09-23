@@ -41,6 +41,30 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Customs */
+  --color-blog-dark: #130C25;
+  --color-blog-purple: #290F4B;
+  --color-blog-light: #E8D2FF;
+
+  --color-blog-darker: #0F0A1A;
+  --color-blog-neutral: #1C1525;
+  --color-blog-accent: #3A1F47;
+  --color-blog-muted: #2A1D35;
+
+  /* Backgrounds */
+  --color-blog-card: rgba(28, 21, 37, 0.85);
+  --color-blog-input: rgba(15, 10, 26, 0.8);
+  --color-blog-input-focus: rgba(41, 15, 75, 0.3);
+
+  /* Borders */
+  --color-blog-border: rgba(232, 210, 255, 0.1);
+  --color-blog-border-focus: rgba(232, 210, 255, 0.3);
+  --color-blog-border-hover: rgba(232, 210, 255, 0.2);
+
+  /* Grises neutros para texto secundario */
+  --color-blog-text-muted: rgba(232, 210, 255, 0.6);
+  --color-blog-text-secondary: rgba(232, 210, 255, 0.8);
 }
 
 :root {

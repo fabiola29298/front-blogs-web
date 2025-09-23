@@ -1,6 +1,10 @@
+import "reflect-metadata";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { DIProvider } from "../components/providers/DIProvider";
+import { QueryProvider } from "../components/providers/QueryProvider";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +31,22 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <DIProvider>
+          <QueryProvider>
+            {children}
+
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: "#130C25",
+                  border: "1px solid rgba(232, 210, 255, 0.2)",
+                  color: "#E8D2FF",
+                },
+              }}
+            />
+          </QueryProvider>
+        </DIProvider>
       </body>
     </html>
   );
