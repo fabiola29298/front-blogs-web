@@ -5,6 +5,7 @@ import { RegisterRepoInterface } from "@/src/modules/auth/interfaces/register.re
 import { RestLoginRepository } from "@/src/modules/auth/repositories/rest.login.repo";
 import { RestRegisterRepo } from "@/src/modules/auth/repositories/rest.register.repo";
 import { LoginUseCase } from "@/src/modules/auth/services/login.usecase";
+import { ListPostsUseCase } from "../modules/posts/services/list-posts.usecase";
 
 // export const loginRepo: LoginRepoInterface = new RestLoginRepo();
 // export const registerRepo: RegisterRepoInterface = new RestRegisterRepo();
@@ -18,3 +19,4 @@ container.registerSingleton<RegisterRepoInterface>("RegisterRepoInterface", Rest
 
 
 container.registerSingleton(LoginUseCase)
+container.registerSingleton(ListPostsUseCase)
