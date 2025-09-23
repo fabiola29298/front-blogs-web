@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import { useRouter } from "next/navigation";
 import { container } from "tsyringe";
 import { toast } from "sonner";

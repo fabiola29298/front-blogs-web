@@ -1,7 +1,7 @@
 import { injectable, singleton } from "tsyringe";
 import { PostRepositoryInterface } from "../interfaces/posts.repository.interface";
 import { httpClient as http } from "@/src/services/http";
-import { PostsListQuery } from "../models/post.query.model";
+import { PostsListQuery, SearchPostsQuery } from "../models/post.query.model";
 import { PostsList } from "../interfaces/post-list.model";
 import { PostMapper } from "../mappers/post.mapper";
 import { Response } from "../dtos/paginated.dto";
@@ -14,6 +14,24 @@ export class RestPostsRepo implements PostRepositoryInterface {
   private readonly baseUrl = "/api/v1/posts";
 
   async getPostsList(query?: PostsListQuery): Promise<PostsList> {
+    try {
+      const response = await http.get<Response<PostDto>>(this.baseUrl, query);
+
+      if (!response.success) {
+        throw new Error("Failed to fetch posts list");
+      }
+
+      return {
+        posts: response.data.map(PostMapper.mapPostFromDto),
+        pagination: PostMapper.mapPaginationFromDto(response.meta),
+      };
+    } catch (error) {
+      console.error("Error fetching posts list:", error);
+      throw new Error("Unable to fetch posts list. Please try again later.");
+    }
+  }
+
+  async searchPosts(query?: SearchPostsQuery): Promise<PostsList> {
     try {
       const response = await http.get<Response<PostDto>>(this.baseUrl, query);
 

@@ -15,9 +15,10 @@ import { Blog } from "@/src/interfaces/blog.interface";
 import { FooterBlogsCard } from "./FooterBlogsCard";
 
 import { CircleUser } from 'lucide-react';
+import { Post } from "@/src/modules/posts/models/post.model";
 
 interface BlogsGridProps {
-  blogs: Blog[]; // Recibe los blogs filtrados como prop
+  blogs: Post[]; // Recibe los blogs filtrados como prop
   loading: boolean;
 }
 
@@ -49,7 +50,7 @@ export const BlogsGrid: React.FC<BlogsGridProps> = ({ blogs })  => {
               <p className="text-sm text-[#aaa] flex flex-row"><CircleUser size={18} className="mr-2"/>Autor: {blog.author.username}</p>
             </CardContent>
             <CardFooter>
-              <FooterBlogsCard likes={blog.likesCount} comments={blog.commentsCount}/>
+              <FooterBlogsCard likes={2} comments={4}/>
             </CardFooter>
           </Card>
         </a>

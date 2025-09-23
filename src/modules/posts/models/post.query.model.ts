@@ -7,3 +7,10 @@ export interface PostsListQuery {
   authorId?: number;
   searchTerm?: string;
 }
+
+export interface SearchPostsQuery {
+  query?: string;
+  searchFields?: string[];
+  filters?: string[];
+}
+
