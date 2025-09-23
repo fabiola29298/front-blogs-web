@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blog Frontend - Next.js
 
-## Getting Started
+Modern blog frontend built with Next.js, TypeScript, and Tailwind CSS. Connects to the Blog API backend with JWT authentication and Discord OAuth integration.
 
-First, run the development server:
+## 🚀 Features
+
+- Server-side rendering with Next.js
+- TypeScript for type safety
+- Tailwind CSS for styling
+- JWT Authentication with refresh tokens
+- Discord OAuth integration
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 15
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Authentication**: JWT + Discord OAuth
+- **State Management**: Zustand (optional)
+- **Icons**: Lucide React
+- **Forms**: React Hook Form
+- **Validation**: ZOD
+
+## 📋 Prerequisites
+
+- Node.js >= 18.0.0
+- npm or yarn
+- Running Blog API backend
+
+## 🚀 Quick Start
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd front-blogs-web
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Setup environment variables**
+   ```bash
+   # Copy the example file
+   cp .env.example .env.local
+   ```
+   
+   **Configure your `.env.local` file:**
+   
+   ```env
+   # API Configuration
+   NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
+   NEXT_PUBLIC_APP_URL=http://localhost:3000
+   
+   # Discord OAuth
+   NEXT_PUBLIC_DISCORD_CLIENT_ID=1417139690133389372
+   
+   # Development (Optional)
+   NODE_ENV=development
+   ```
+
+4. **Start development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Access the application**
+   - Frontend: http://localhost:3000
+   - Make sure your Blog API is running on: http://localhost:3000
+
+## ⚙️ Environment Variables
+
+### API Configuration
+| Variable | Description | Example | Required |
+|----------|-------------|---------|----------|
+| `NEXT_PUBLIC_API_BASE_URL` | Backend server base URL | `http://localhost:3000` | ✅ |
+| `NEXT_PUBLIC_APP_URL` | Frontend application URL | `http://localhost:3001` | ✅ |
+
+### Discord OAuth
+| Variable | Description | Example | Required |
+|----------|-------------|---------|----------|
+| `NEXT_PUBLIC_DISCORD_CLIENT_ID` | Discord app client ID | `1417139690133389372` | ✅ |
+
+**Important Notes:**
+- All `NEXT_PUBLIC_` variables are exposed to the browser
+- Never put sensitive data in `NEXT_PUBLIC_` variables
+- For production, update URLs to your production domains
+- Keep Discord Client ID public-safe (it's designed to be exposed)
+
+## 🎮 Discord OAuth Setup
+
+1. **Backend Configuration**
+   - Make sure your Blog API has Discord OAuth configured
+   - Verify the redirect URL matches: `http://localhost:3000/auth/discord/callback`
+
+2. **Frontend Environment**
+   ```env
+   NEXT_PUBLIC_DISCORD_CLIENT_ID=your-discord-client-id
+   NEXT_PUBLIC_ENABLE_DISCORD_AUTH=true
+   ```
+
+3. **Discord Application Settings**
+   - OAuth2 Redirect URLs should include:
+     - `http://localhost:3000/auth/discord/callback` (for API)
+   - Make sure "identify" and "email" scopes are enabled
+
+
+## 🔧 Available Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+npm run type-check   # Run TypeScript checks
 ```
+## 🎨 Styling & UI
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Tailwind CSS** for utility-first styling
+- **Responsive design** with mobile-first approach
+- **Custom components** in `/components/ui`
+- **Consistent spacing** and typography
+- **Accessible** components with ARIA labels
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🤝 Contributing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## Learn More
+## 📝 License
 
-To learn more about Next.js, take a look at the following resources:
+This project is licensed under the MIT License.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Happy coding! 🚀**
