@@ -3,21 +3,22 @@
 import type React from "react";
 import {
   CreateBlogButton,
-  MyBlogsDataTable,
   UserInfoCard,
 } from "@/src/components";
 import { columns } from "@/src/components/my-profile/my-blogs-data-table/columns";
 import { DataTable } from "@/src/components/my-profile/my-blogs-data-table/data-table";
 import { useAuthStore } from "@/src/modules/auth/stores/auth.store";
-import { useListPosts } from "@/src/modules/posts/hooks/use-list-posts";
 import { Blog } from "@/src/interfaces";
+import { useEffect, useState } from "react";
+import { getBlogs } from "@/src/data/blogs.data";
 
 export default function MyProfilePage() {
   const { user, isAuthenticated } = useAuthStore();
-  // const { data } = useListPosts();
-  // const posts = data?.posts;
+  const [blogs, setBlogs] = useState<Blog[]>([]);
 
-  const data: Blog[] = [];
+  useEffect(() => {
+    getBlogs().then(setBlogs);
+  }, []);
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#1A1330" }}>
@@ -41,7 +42,7 @@ export default function MyProfilePage() {
             <p className="text-xl font-bold text-white">Mis blogs</p>
           </div>
           <div className="container mx-auto pb-10 ">
-            <DataTable columns={columns} data={data} />
+            <DataTable columns={columns} data={blogs} />
           </div>
         </div>
       </div>

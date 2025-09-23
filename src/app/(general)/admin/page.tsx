@@ -1,3 +1,4 @@
+"use client"
 
 import type React from "react" 
 
@@ -8,15 +9,21 @@ import { getBlogs } from "@/src/data/blogs.data"
 
 import { columns } from "@/src/components/admin/admin-data-table/columns"
 import { DataTable } from "@/src/components/admin/admin-data-table/data-table"
+import { useAuthStore } from "@/src/modules/auth/stores/auth.store"
+import { useEffect, useState } from "react"
  
  
 async function getData(): Promise<Blog[]> { 
   return getBlogs();
 }
 
-export default async function AdminPage() {
-  const data = await getData();
-  console.log({data});
+export default function AdminPage() {
+  const { user} = useAuthStore()
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+
+   useEffect(() => {
+    getBlogs().then(setBlogs);
+  }, []);
 
   return (
 <div className="min-h-screen" style={{ backgroundColor: "#1A1330" }}> 
@@ -36,7 +43,7 @@ export default async function AdminPage() {
           </Avatar>
           <div>
             <h1 className="text-xl font-bold text-white">Administrador</h1>
-            <p className="text-xs text-white">correoadmin@gmail.com</p>
+            <p className="text-xs text-white">{user?.name}</p>
           </div>
         </div> 
             
@@ -49,7 +56,7 @@ export default async function AdminPage() {
         <p className="text-xl font-bold text-white">Tabla de blogs</p>
       </div> 
       <div className="container mx-auto pb-10 ">
-        <DataTable columns={columns} data={data} />
+        <DataTable columns={columns} data={blogs} />
       </div>
     </div>
   </div>
