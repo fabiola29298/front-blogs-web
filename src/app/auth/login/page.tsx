@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "@/src/modules/auth/components/LoginForm";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Sign In",
@@ -16,7 +17,12 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
             <div className="w-12 h-12 bg-gradient-to-br from-blog-light to-white rounded-xl flex items-center justify-center mb-4 mx-auto shadow-lg shadow-blog-purple/20 hover:shadow-blog-purple/30 transition-all duration-300 hover:scale-105">
-              <span className="text-blog-purple font-bold text-xl">B</span>
+              <Image
+                src="/devi-hello.svg"
+                alt="My logo"
+                width={500}
+                height={800}
+              />
             </div>
           </Link>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-blog-light via-white to-blog-light bg-clip-text text-transparent mb-2">

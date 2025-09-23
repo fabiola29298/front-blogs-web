@@ -21,7 +21,7 @@ export const LastBlog = () => {
   const { data, isLoading } = useListPosts();
   const topBlogs = data?.posts.slice(0, 6) || [];
 
-  if (true) {
+  if (isLoading) {
     return (
       <section className="mb-16">
         <div className="flex items-center mb-8">
@@ -79,17 +79,17 @@ export const LastBlog = () => {
                   {blog.title}
                 </CardTitle>
                 <CardDescription className="text-gray-300">
-                  {blog.description}
+                  {blog.content.slice(0, 100)}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center text-sm text-gray-400">
                   <User className="w-4 h-4 mr-2" />
 
-                  <span className="mr-4">{blog.author.fullName}</span>
+                  <span className="mr-4">{blog.author.name}</span>
                   <Calendar className="w-4 h-4 mr-2" />
 
-                  <span>{formatDate(blog.createdAt)}</span>
+                  <span>{blog.createdAt?.startOf('hour').fromNow()}</span>
                 </div>
               </CardContent>
             </Card>

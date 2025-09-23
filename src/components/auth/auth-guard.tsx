@@ -1,10 +1,10 @@
 "use client";
 
+import { container } from "tsyringe";
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from "react";
-import { container } from "tsyringe";
-import { LoginUseCase } from "@/modules/auth/services/login.usecase";
-import { useAuthStore } from "@/modules/auth/stores/auth.store";
+import { LoginUseCase } from "@/src/modules/auth/services/login.usecase";
+import { useAuthStore } from "@/src/modules/auth/stores/auth.store";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -16,7 +16,7 @@ interface AuthGuardProps {
 export function AuthGuard({
   children,
   requireAuth = true,
-  redirectTo = "/login",
+  redirectTo = "/auth/login",
   fallback = <AuthLoadingSpinner />,
 }: AuthGuardProps) {
   const router = useRouter();
@@ -51,7 +51,7 @@ export function AuthGuard({
     }
 
     if (!requireAuth && isAuthenticated) {
-      router.push("/admin/dashboard");
+      router.push("/admin");
 
       return;
     }

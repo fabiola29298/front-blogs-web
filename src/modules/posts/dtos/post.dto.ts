@@ -8,4 +8,7 @@ export interface PostDto {
   featuredImageUrl: string;
   status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   author: UserDto;
+  readingTimeMinutes: number;
+  createdAt: string;
+  updatedAt: string;
 }

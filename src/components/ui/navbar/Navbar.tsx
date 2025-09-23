@@ -10,18 +10,21 @@ import { useLogout } from "@/src/modules/auth/hooks/use-logout";
 import { Button } from "../button";
 //const iconSize = 12;
 //,icon: <House size={iconSize} />
-const navItems = [
-  { path: "/home", text: "Inicio" },
-  { path: "/search", text: "Search" },
-
-  { path: "/my-profile", text: "My Profile" },
-  { path: "/my-profile/new-blog", text: "New Blog" },
-  { path: "/admin", text: "Admin" },
-];
 
 export const Navbar = () => {
   const { user, isAuthenticated } = useAuthStore();
   const { logout, isLogoutPending } = useLogout();
+
+  const navItems = [
+    { path: "/home", text: "Inicio" },
+    { path: "/search", text: "Search" },
+  ];
+
+  if (isAuthenticated) {
+    navItems.push({ path: "/my-profile", text: "My Profile" });
+    navItems.push({ path: "/my-profile/new-blog", text: "New Blog" });
+    navItems.push({ path: "/admin", text: "Admin" });
+  }
 
   const handleLogout = () => {
     logout();
@@ -50,9 +53,11 @@ export const Navbar = () => {
                 <ActiveLink key={navItem.path} {...navItem} />
               ))}
 
-              <Button onClick={handleLogout} disabled={isLogoutPending}>
-                {isLogoutPending ? "Logging out..." : "Logout"}
-              </Button>
+              {isAuthenticated && (
+                <Button onClick={handleLogout} disabled={isLogoutPending}>
+                  {isLogoutPending ? "Logging out..." : "Logout"}
+                </Button>
+              )}
             </div>
           </div>
         </div>

@@ -15,7 +15,7 @@ export class UserMapper {
       id: dto.id,
       firstName: dto.firstName,
       lastName: dto.lastName,
-      name: `${dto.firstName} ${dto.lastName}`,
+      name: `${dto.fullName}`,
       email: dto.email,
       avatar: dto.avatar || undefined,
       status: dto.status,

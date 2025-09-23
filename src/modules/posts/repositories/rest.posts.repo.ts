@@ -15,14 +15,14 @@ export class RestPostsRepo implements PostRepositoryInterface {
 
   async getPostsList(query?: PostsListQuery): Promise<PostsList> {
     try {
-      const response = await http.get<Response<Post>>(this.baseUrl, query);
+      const response = await http.get<Response<PostDto>>(this.baseUrl, query);
 
       if (!response.success) {
         throw new Error("Failed to fetch posts list");
       }
 
       return {
-        posts: response.data,
+        posts: response.data.map(PostMapper.mapPostFromDto),
         pagination: PostMapper.mapPaginationFromDto(response.meta),
       };
     } catch (error) {
