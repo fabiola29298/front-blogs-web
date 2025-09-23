@@ -7,17 +7,7 @@ import Link from "next/link";
 import { ActiveLink } from "../active-link/ActiveLink";
 import { useAuthStore } from "@/src/modules/auth/stores/auth.store";
 import { useLogout } from "@/src/modules/auth/hooks/use-logout";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@radix-ui/react-dropdown-menu";
 import { Button } from "../button";
-import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
-import { LogOut } from "lucide-react";
 //const iconSize = 12;
 //,icon: <House size={iconSize} />
 const navItems = [
@@ -36,10 +26,6 @@ export const Navbar = () => {
   const handleLogout = () => {
     logout();
   };
-
-  if (!isAuthenticated) {
-    return null; // Don't show navbar if not authenticated
-  }
 
   return (
     <nav

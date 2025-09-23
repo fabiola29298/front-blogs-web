@@ -11,11 +11,11 @@ import { User } from "@/src/interfaces/user.interface";
 @injectable()
 @singleton()
 export class RestLoginRepository implements LoginRepoInterface {
-  private readonly baseUrl = "/api/v1/auth";
+  private readonly baseUrl = "/api/v1";
 
   async login(data: LoginRequestDto): Promise<Auth> {
     const response = await http.post<AuthResponseDto>(
-      `${this.baseUrl}/login`,
+      `${this.baseUrl}/auth/login`,
       data
     );
 
@@ -28,13 +28,13 @@ export class RestLoginRepository implements LoginRepoInterface {
   }
 
   async logout(): Promise<void> {
-    await http.post(`${this.baseUrl}/logout`);
+    await http.post(`${this.baseUrl}/auth/logout`);
   }
 
   async refreshToken(token: string): Promise<Auth> {
     // const response = await http.post<Omit<AuthResponseDto, "user">>(
     const response = await http.post<AuthResponseDto>(
-      `${this.baseUrl}/refresh`,
+      `${this.baseUrl}/auth/refresh`,
       {
         refresh_token: token,
       }
@@ -74,11 +74,11 @@ export class RestLoginRepository implements LoginRepoInterface {
 
   async loginWithOAuth(data: OAuthRequestDto): Promise<Auth> {
     const response = await http.post<AuthResponseDto>(
-      `${this.baseUrl}/oauth/login`,
+      `${this.baseUrl}/oauth/discord`,
       {
         provider: data.provider,
         code: data.code,
-        redirect_uri: data.redirect_uri,
+        redirectUri: data.redirect_uri,
         state: data.state,
       }
     );
