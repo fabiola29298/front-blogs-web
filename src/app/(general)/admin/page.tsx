@@ -16,6 +16,7 @@ async function getData(): Promise<Blog[]> {
 
 export default async function AdminPage() {
   const data = await getData();
+  console.log({data});
 
   return (
 <div className="min-h-screen" style={{ backgroundColor: "#1A1330" }}> 

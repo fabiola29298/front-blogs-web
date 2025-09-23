@@ -1,13 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { User } from "@/modules/users/models/user.model";
 import { Auth } from "../models/auth.model";
+import { User } from "../../users/models/user.model";
 
 interface AuthState {
   user: User | null;
   accessToken: string | null;
   refreshToken: string | null;
-  expiresAt: number | null;
+  expiresAt: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
 }
@@ -20,7 +20,7 @@ interface AuthActions {
   setTokens: (tokens: {
     accessToken: string;
     refreshToken: string;
-    expiresAt: number;
+    expiresAt: string;
   }) => void;
 
   clearAuth: () => void;

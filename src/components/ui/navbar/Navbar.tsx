@@ -20,6 +20,10 @@ export const Navbar = () => {
     { path: "/search", text: "Search" },
   ];
 
+  if (!isAuthenticated) {
+    navItems.push({ path: "/auth/login", text: "Login" });
+  }
+
   if (isAuthenticated) {
     navItems.push({ path: "/my-profile", text: "My Profile" });
     navItems.push({ path: "/my-profile/new-blog", text: "New Blog" });
